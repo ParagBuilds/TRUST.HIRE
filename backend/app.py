@@ -1,8 +1,9 @@
-"""TrustHire Flask REST API."""
+"""TrustHire Flask REST API + Production Static SPA Serving."""
 
 from datetime import datetime
+import os
 import random
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 
 from seed_data import DEMO_PROFILES
@@ -14,8 +15,13 @@ from security import (
 )
 from storage import load_db, reset_db, save_db
 
-app = Flask(__name__)
-CORS(app, resources={r"/api/*": {"origins": ["http://localhost:5173", "http://127.0.0.1:5173"]}})
+DIST_DIR = os.path.abspath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dist")
+)
+
+app = Flask(__name__, static_folder=DIST_DIR, static_url_path="")
+allowed_origins = os.environ.get("CORS_ORIGINS", "*").split(",")
+CORS(app, resources={r"/api/*": {"origins": allowed_origins}})
 
 
 @app.after_request
@@ -490,5 +496,33 @@ def save_offer_dna():
     return jsonify({"ok": True, "state": state, "record": new_rec}), 201
 
 
+@app.get("/")
+def serve_root():
+    index_path = os.path.join(DIST_DIR, "index.html")
+    if os.path.exists(index_path):
+        return send_from_directory(DIST_DIR, "index.html")
+    return jsonify(
+        {
+            "ok": True,
+            "service": "trusthire-flask-api",
+            "message": "TrustHire API is running. Build the frontend (`npm run build`) to serve the UI here, or connect your frontend via VITE_API_BASE_URL.",
+        }
+    )
+
+
+@app.get("/<path:path>")
+def serve_spa_fallback(path):
+    if path.startswith("api/"):
+        return jsonify({"ok": False, "error": "API endpoint not found."}), 404
+    asset_path = os.path.join(DIST_DIR, path)
+    if os.path.exists(asset_path) and os.path.isfile(asset_path):
+        return send_from_directory(DIST_DIR, path)
+    index_path = os.path.join(DIST_DIR, "index.html")
+    if os.path.exists(index_path):
+        return send_from_directory(DIST_DIR, "index.html")
+    return jsonify({"ok": False, "error": "Not found."}), 404
+
+
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=False)
