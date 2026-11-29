@@ -2,7 +2,5 @@ node_modules/
 dist/
 .env
 .env.local
-backend/data/
-backend/__pycache__/
-*.pyc
+api/data/
 .DS_Store

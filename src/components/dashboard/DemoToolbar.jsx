@@ -27,7 +27,7 @@ export default function DemoToolbar() {
                   : 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#F59E0B]'
               }`}
             >
-              {backendConnected ? 'Flask API Connected' : 'Local Storage Mode'}
+              {backendConnected ? 'Node API Connected' : 'Local Storage Mode'}
             </span>
             <span className="text-xs text-[#A3A3A3]">
               Signed in as{' '}
