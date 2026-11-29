@@ -1,10 +1,10 @@
-import { createInitialDemoState, DEMO_PROFILES } from './demoSeed'
-import { hasPermission } from './demoPermissions'
+import { createInitialDemoState, DEMO_PROFILES } from './demoSeed.js'
+import { hasPermission } from './demoPermissions.js'
 import {
   filterAllowedScopes,
   sanitizeDomain,
   sanitizeText,
-} from '../utils/security'
+} from '../utils/security.js'
 
 const STORAGE_KEY = 'trusthire_demo_state_v1'
 const SESSION_KEY = 'trusthire_demo_session_v1'

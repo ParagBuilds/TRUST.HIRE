@@ -349,10 +349,14 @@ export default function OfferDnaWorkspace() {
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {FIELD_INPUTS.map(({ key, label, placeholder }) => (
                 <div key={key} className={key === 'issuerEmail' ? 'sm:col-span-2' : ''}>
-                  <label className="mb-1 block text-[11px] font-medium text-[#A3A3A3]">
+                  <label
+                    htmlFor={`dna-field-${key}`}
+                    className="mb-1 block text-[11px] font-medium text-[#A3A3A3]"
+                  >
                     {label}
                   </label>
                   <input
+                    id={`dna-field-${key}`}
                     type="text"
                     value={fields[key]}
                     onChange={(e) => {

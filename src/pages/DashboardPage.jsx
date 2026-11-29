@@ -133,6 +133,12 @@ export default function DashboardPage({ onBackHome, onSignOut }) {
 
   return (
     <div className="flex min-h-screen bg-[#0B0B0B] text-white">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#FACC15] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-[#0B0B0B]"
+      >
+        Skip to main content
+      </a>
       <DashboardSidebar
         role={role}
         activeTab={activeTab}
@@ -177,7 +183,7 @@ export default function DashboardPage({ onBackHome, onSignOut }) {
           )}
         </header>
 
-        <main className="flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
+        <main id="main-content" className="flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
           {activeTab === 'Overview' ? (
             <>
               <GuidedDemoPanel onNavigateStep={(tab) => setActiveTab(tab)} />
