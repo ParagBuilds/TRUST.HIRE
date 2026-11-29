@@ -40,7 +40,7 @@ export function DemoProvider({ children }) {
   })
   const [toasts, setToasts] = useState([])
 
-  // Connect to Flask backend on startup; fall back gracefully if offline
+  // Connect to Node.js API on startup; fall back gracefully if offline
   useEffect(() => {
     let active = true
     trusthireApi

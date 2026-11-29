@@ -1,5 +1,5 @@
 /**
- * REST API client for the TrustHire Flask backend.
+ * REST API client for the TrustHire Node.js Express backend.
  * Uses Vite's /api proxy in development (or VITE_API_BASE_URL in production).
  */
 
