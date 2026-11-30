@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { RotateCcw, ShieldAlert } from 'lucide-react'
+import { LogOut, RotateCcw, ShieldAlert } from 'lucide-react'
 import { DEMO_PROFILES } from '../../demo/demoSeed'
 import { useDemo } from '../../demo/DemoContext'
 import Button from '../ui/Button'
 import Modal from '../ui/Modal'
 
-export default function DemoToolbar() {
+export default function DemoToolbar({ onExitDemo }) {
   const { currentUser, backendConnected, switchDemoRole, resetDemo } = useDemo()
   const [confirmResetOpen, setConfirmResetOpen] = useState(false)
 
@@ -61,6 +61,17 @@ export default function DemoToolbar() {
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset Demo</span>
             </button>
+
+            {onExitDemo && (
+              <button
+                type="button"
+                onClick={onExitDemo}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#FACC15]/40 bg-[#FACC15]/10 px-3 py-1.5 text-xs font-semibold text-[#FACC15] transition-colors hover:bg-[#FACC15] hover:text-[#0B0B0B]"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span>Exit Demo Mode</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

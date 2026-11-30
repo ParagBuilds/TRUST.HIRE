@@ -151,7 +151,7 @@ export default function DashboardPage({ onBackHome, onSignOut }) {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <DemoToolbar />
+        <DemoToolbar onExitDemo={onSignOut} />
 
         <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-[#262626] bg-[#0B0B0B]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
