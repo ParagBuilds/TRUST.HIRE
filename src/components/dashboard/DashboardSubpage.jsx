@@ -122,22 +122,6 @@ export default function DashboardSubpage({
   if (['My Offers', 'Offer Checks', 'Issued Offers'].includes(activeTab)) {
     return (
       <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="font-display text-xl font-bold text-white">
-              {activeTab}
-            </h2>
-            <p className="text-xs text-[#A3A3A3]">
-              {currentUser.name} ({currentUser.roleLabel}) &bull; Demo Mode
-            </p>
-          </div>
-          {can('canCreateOffer') && (
-            <Button size="sm" onClick={onOpenCreateOffer}>
-              + {currentUser.role === 'company' ? 'Issue Offer' : 'Submit Offer'}
-            </Button>
-          )}
-        </div>
-
         <OfferTable
           offers={offers}
           searchQuery={searchQuery}

@@ -168,7 +168,7 @@ export default function DashboardSidebar({
         </nav>
       </div>
 
-      <div className="space-y-1 border-t border-white/10 pt-4">
+      <div className="space-y-2 border-t border-white/10 pt-4">
         <button
           type="button"
           onClick={onBackHome}
@@ -180,7 +180,7 @@ export default function DashboardSidebar({
         <button
           type="button"
           onClick={onSignOut}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium text-[#EF4444] transition-colors hover:bg-[#EF4444]/10"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-3 py-2.5 text-xs font-semibold text-[#EF4444] transition-colors hover:bg-[#EF4444] hover:text-white"
         >
           <LogOut className="h-4 w-4" />
           <span>Exit Demo Mode</span>
@@ -191,7 +191,9 @@ export default function DashboardSidebar({
 
   return (
     <>
-      <aside className="hidden w-64 shrink-0 lg:block">{sidebarContent}</aside>
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 lg:block">
+        {sidebarContent}
+      </aside>
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
